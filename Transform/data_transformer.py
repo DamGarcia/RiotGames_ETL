@@ -15,3 +15,4 @@ class LeagueDataTransformer(ABC):
         """This method will take the raw data from the RiotGames API
          and transform it into a final format suitable for loading into the database."""
         # the '-> object' in the method signature indicates that this method should return an object
+        pass

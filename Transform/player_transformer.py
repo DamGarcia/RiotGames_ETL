@@ -3,7 +3,7 @@ into a predefined League Player object,
 which will be the final format for loading into the database."""
 
 from Model.league_player import LeaguePlayer
-from .data_transformer import LeagueDataTransformer
+from Transform.data_transformer import LeagueDataTransformer
 
 class PlayerTransformer(LeagueDataTransformer):
     """This class will represent the transformation of raw data from the RiotGames API 
