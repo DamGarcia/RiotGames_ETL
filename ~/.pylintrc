@@ -1,0 +1,7 @@
+# disabling:
+# C0304: missing-final-newline
+# C0301: line-too-long
+# W0107: unnecessary-pass
+# pylint: disable=C0304
+# pylint: disable=C0301
+# pylint: disable=W0107
