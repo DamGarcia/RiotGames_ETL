@@ -6,22 +6,22 @@ class LeagueData:
     """This class will represent the league data for a player, 
     including their league ID, queue type, tier, rank, and other relevant information."""
 
-data = {
-    # an example of a dictionary (dict - data structure) that might be returned
-    #  from the RiotGames API for a player's league data
-    "leagueId": "12345",
-    "queueType": "RANKED_SOLO_5x5",
-    "tier": "GOLD",
-    "rank": "IV",
-    "puuid": "abcdefg",
-    "leaguePoints": 0,
-    "wins": 0,
-    "losses": 0,
-    "veteran": False,
-    "inactive": False,
-    "freshBlood": False,
-    "hotStreak": False
-    }
+# data = {
+#     # an example of a dictionary (dict - data structure) that might be returned
+#     #  from the RiotGames API for a player's league data
+#     "leagueId": "12345",
+#     "queueType": "RANKED_SOLO_5x5",
+#     "tier": "GOLD",
+#     "rank": "IV",
+#     "puuid": "abcdefg",
+#     "leaguePoints": 0,
+#     "wins": 0,
+#     "losses": 0,
+#     "veteran": False,
+#     "inactive": False,
+#     "freshBlood": False,
+#     "hotStreak": False
+#     }
 
 def __init__(self, data):
     # using .get() method to safely access the value,

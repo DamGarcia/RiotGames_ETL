@@ -16,9 +16,9 @@ class PlayerTransformer(LeagueDataTransformer):
         # we will create a new LeaguePlayer object
         #  and populate its attributes with the transformed data
         league_player = LeaguePlayer()
-        league_player.league_id = raw_data.leagueId
-        league_player.queue_type = raw_data.queueType
-        league_player.tier = raw_data.tier
-        league_player.rank = raw_data.rank
-        league_player.league_points = raw_data.leaguePoints
+        league_player.league_id = raw_data["leagueId"]
+        league_player.queue_type = raw_data["queueType"]
+        league_player.tier = raw_data["tier"]
+        league_player.rank = raw_data["rank"]
+        league_player.league_points = raw_data["leaguePoints"]
         return league_player
