@@ -12,6 +12,7 @@ class LeaguePlayer:
         # the variables will be the desired final format for the database
         # we are using None as a default to mean 'not popoulated yet'
         self.league_id = None
+        self.puuid = None
         self.queue_type = None
         self.tier = None
         self.rank = None

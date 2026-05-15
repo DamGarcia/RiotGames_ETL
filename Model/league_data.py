@@ -23,18 +23,13 @@ class LeagueData:
 #     "hotStreak": False
 #     }
 
-def __init__(self, data):
-    # using .get() method to safely access the value,
-    # providing a default value if the key is not present in the data dictionary
-    self.league_id = data.get("leagueId", "")
-    self.queue_type = data.get("queueType", "")
-    self.tier = data.get("tier", "")
-    self.rank = data.get("rank", "")
-    self.puuid = data.get("puuid", "")
-    self.league_points = data.get("leaguePoints", 0)
-    self.wins = data.get("wins", 0)
-    self.losses = data.get("losses", 0)
-    self.veteran = data.get("veteran", False)
-    self.inactive = data.get("inactive", False)
-    self.freshBlood = data.get("freshBlood", False)
-    self.hotStreak = data.get("hotStreak", False)
+    def __init__(self, data):
+        # using .get() method to safely access the value,
+        # providing a default value if the key is not present in the data dictionary
+        data = data or {}
+        self.league_id = data.get("leagueId")
+        self.puuid = data.get("puuid")
+        self.queue_type = data.get("queueType")
+        self.tier = data.get("tier")
+        self.rank = data.get("rank")
+        self.league_points = data.get("leaguePoints")
