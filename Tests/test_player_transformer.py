@@ -34,21 +34,12 @@ class TestPlayerExperienceTransformer(TestCase):
     def test_transform_with_missing_fields(self):
         """This test will check if the transform_input method correctly handles missing fields in the raw data."""
 
-        self.player_data.tier = None
-        self.player_data.rank = None
+        self.player_data.data["tier"] = None
+        self.player_data.data["rank"] = None
 
         transformed_data = self.transformer.transform_input(self.player_data)
         self.assertIsNone(transformed_data.tier, self.raw_data.get("tier"))
         self.assertIsNone(transformed_data.rank, self.raw_data.get("rank"))
-
-    # def test_transform_with_extra_fields(self):
-    #     """This test will check if the transform_input method correctly ignores extra fields in the raw data."""
-    #  Will leave this out for now as the current implementation of the transform_input method does not handle extra fields in the raw data,
-    #  but it could be added in the future if needed.
-
-
-    #     transformed_data = self.transformer.transform_input(self.player_data)
-    #     self.assertEqual(transformed_data, self.raw_data.get("wins"), 0 )
 
     def test_transform_with_empty_data(self):
         """This test will check if the transform_input method correctly handles empty data."""
@@ -56,12 +47,12 @@ class TestPlayerExperienceTransformer(TestCase):
         empty_data = LeagueData({})
 
         transformed_data = self.transformer.transform_input(empty_data)
-        self.assertIsNone(transformed_data.league_id, empty_data.league_id)
-        self.assertIsNone(transformed_data.puuid, empty_data.puuid)
-        self.assertIsNone(transformed_data.queue_type, empty_data.queue_type)
-        self.assertIsNone(transformed_data.rank, empty_data.rank)
-        self.assertIsNone(transformed_data.tier, empty_data.tier)
-        self.assertIsNone(transformed_data.league_points, empty_data.league_points)
-
+        self.assertIsNone(transformed_data.league_id, empty_data.data.get("leagueId"))
+        self.assertIsNone(transformed_data.puuid, empty_data.data.get("puuid"))
+        self.assertIsNone(transformed_data.queue_type, empty_data.data.get("queueType"))
+        self.assertIsNone(transformed_data.rank, empty_data.data.get("rank"))
+        self.assertIsNone(transformed_data.tier, empty_data.data.get("tier"))
+        self.assertIsNone(transformed_data.league_points, empty_data.data.get("leaguePoints"))
+        
 if __name__ == '__main__':
     unittest.main()

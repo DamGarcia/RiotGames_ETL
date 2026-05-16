@@ -16,4 +16,9 @@ class LeaguePlayer:
         self.queue_type = None
         self.tier = None
         self.rank = None
-        self.league_points = None
+        self.league_points = 0
+        self.champion_id = None
+        self.champion_points = 0
+        self.champion_level = 0
+        self.game_name = None
+        self.tag_line = None
