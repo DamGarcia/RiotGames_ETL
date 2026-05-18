@@ -1,19 +1,24 @@
-"""This class will represent the merging of data from the multiple endpoints
- of the RiotGames API into a single League Player object,
-which will be the final format for loading into the database."""
+"""This class will represent the merging of data from the RiotGames API.
+This class will be used to merge data being pulled in from the ApiDataController
+and ultiamtely transformed into what will be loaded into the database."""
 
-from Transform.data_transformer import LeagueDataTransformer
+from Controller.api_data_controller import ApiDataController
 
-class DataMergeTransformer(LeagueDataTransformer):
-    """This class will represent the merging of data from the multiple endpoints
-     of the RiotGames API into a single League Player object,
-    which will be the final format for loading into the database."""
+class DataMergeTransformer:
+    """This class will represent the merging of data from the RiotGames API.
+    This class will be used to merge data being pulled in from the ApiDataController
+    and ultiamtely transformed into what will be loaded into the database."""
 
-    def __init__(self, player_experience, champion_mastery, player_account):
-        self.player_experience = player_experience
-        self.champion_mastery = champion_mastery
-        self.player_account = player_account
+    def __init__(self):
+        self.api_data_controller = ApiDataController()
 
-    def transform_input(self, raw_data):
-        """This method will take the raw data from the RiotGames API
-         and transform it into a final format suitable for loading into the database."""
+    def merge_data(self, division, tier, queue):
+        """This method will merge the data being pulled in from the ApiDataController."""
+        # This class will call the HTTP methods
+        # Each call will be made in sequence
+        # output will be the final format of a LeaguePlayer object
+        league_player = self.api_data_controller.pull_player_experience_data(division, tier, queue)
+        league_player = self.api_data_controller.pull_champion_mastery_data(league_player)
+        league_player = self.api_data_controller.pull_player_account_data(league_player)
+
+        return league_player

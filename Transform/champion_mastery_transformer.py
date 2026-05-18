@@ -1,7 +1,7 @@
 """This class will represent the transformation of raw data from the RiotGames API
 related to a player's champion mastery information into a predefined League Player object"""
 
-from Transform.data_transformer import LeagueDataTransformer
+from Model.data_transformer import LeagueDataTransformer
 
 class ChampionMasteryTransformer(LeagueDataTransformer):
     """This class will represent the transformation of raw data from the RiotGames API
