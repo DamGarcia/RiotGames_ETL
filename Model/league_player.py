@@ -22,3 +22,18 @@ class LeaguePlayer:
         self.champion_level = 0
         self.game_name = None
         self.tag_line = None
+
+    def __str__(self):
+        return "\n".join([
+            f"League ID: {self.league_id}",
+            f"PUUID: {self.puuid}",
+            f"Queue Type: {self.queue_type}",
+            f"Tier: {self.tier}",
+            f"Rank: {self.rank}",
+            f"League Points: {self.league_points}",
+            f"Champion ID: {self.champion_id}",
+            f"Champion Points: {self.champion_points}",
+            f"Champion Level: {self.champion_level}",
+            f"Game Name: {self.game_name}",
+            f"Tag Line: {self.tag_line}"
+        ])

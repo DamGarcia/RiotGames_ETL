@@ -15,6 +15,6 @@ class PlayerAccountTransformer(LeagueDataTransformer):
         """This method will take the raw data from the RiotGames API
          and transform it into a final format suitable for loading into the database."""
 
-        self.league_player.game_name = raw_data.data.get("gameName")
-        self.league_player.tag_line = raw_data.data.get("tagLine")
+        self.league_player.game_name = raw_data["gameName"]
+        self.league_player.tag_line = raw_data["tagLine"]
         return self.league_player

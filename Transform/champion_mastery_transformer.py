@@ -14,7 +14,7 @@ class ChampionMasteryTransformer(LeagueDataTransformer):
         and transform it into a final format suitable for loading into the database."""
         # we will create a new LeaguePlayer object
         #  and populate its attributes with the transformed data
-        self.league_player.champion_id = raw_data.data.get("championId")
-        self.league_player.champion_points = raw_data.data.get("championPoints")
-        self.league_player.champion_level = raw_data.data.get("championLevel")
+        self.league_player.champion_id = raw_data[0]["championId"]
+        self.league_player.champion_points = raw_data[0]["championPoints"]
+        self.league_player.champion_level = raw_data[0]["championLevel"]
         return self.league_player

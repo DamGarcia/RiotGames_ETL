@@ -5,6 +5,7 @@ import requests
 from Transform.player_experience_transformer import PlayerExperienceTransformer
 from Transform.champion_mastery_transformer import ChampionMasteryTransformer
 from Transform.player_account_transformer import PlayerAccountTransformer
+from config.api_key_config import API_KEY
 
 
 class ApiDataController:
@@ -15,7 +16,7 @@ class ApiDataController:
         self.player_experience_transformer = PlayerExperienceTransformer()
         self.champion_mastery_transformer = ChampionMasteryTransformer(self.player_experience_transformer.league_player)
         self.player_account_transformer = PlayerAccountTransformer(self.player_experience_transformer.league_player)
-        self.api_key = "RGAPI-1b9c8e5a-7c3d-4f0b-9c8e-5a6b7c8d9e0f"
+        self.api_key = API_KEY
         # need to figure out how to intitialize the transformers here
 
 # This class should be responsible for calling the HTTP methods
@@ -26,7 +27,7 @@ class ApiDataController:
 # 4. the data will be collected into a send method
 #  that gives DataMergeTransformer the data
 
-    def pull_player_experience_data(self, division, tier, queue):
+    def pull_player_experience_data(self, queue, tier, division):
         """This method will pull in the player experience data from the RiotGames API."""
         # this method will retrieve the necessary key fields
         # these fields will be used to pull the rest of the data
@@ -44,7 +45,7 @@ class ApiDataController:
     def pull_champion_mastery_data(self, league_player):
         """This method will pull in the champion mastery data from the RiotGames API."""
         # this method will use the puuid and leagueId to pull in the champion mastery data
-        response = requests.get(f"https://na1.api.riotgames.com/lol/champion-mastery/v4/champion-masteries/by-summoner/{league_player.puuid}?api_key={self.api_key}", timeout=10)
+        response = requests.get(f"https://na1.api.riotgames.com/lol/champion-mastery/v4/champion-masteries/by-puuid/{league_player.puuid}?api_key={self.api_key}", timeout=10)
         if response.status_code == 200:
             raw_data = response.json()
             # this is where we will transform the champion mastery data and add it to the league_player object
@@ -59,8 +60,8 @@ class ApiDataController:
 
     def pull_player_account_data(self, league_player):
         """This method will pull in the player account data from the RiotGames API."""
-        # this method will use the puuid and leagueId to pull in the player account data
-        response = requests.get(f"https://na1.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/{league_player.puuid}?api_key={self.api_key}", timeout=10)
+        # this method will use the puuid to pull in the player account data
+        response = requests.get(f"https://americas.api.riotgames.com/riot/account/v1/accounts/by-puuid/{league_player.puuid}?api_key={self.api_key}", timeout=10)
         if response.status_code == 200:
             raw_data = response.json()
             # this is where we will transform the player account data and add it to the league_player object
