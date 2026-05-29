@@ -11,17 +11,24 @@ class PlayerExperienceTransformer(LeagueDataTransformer):
     which will be the final format for loading into the database."""
 
     def __init__(self):
-        league_player = LeaguePlayer()
-        self.league_player = league_player
+        pass
 
     def transform_input(self, raw_data):
         """This method will take the raw data from the RiotGames API
          and transform it into a final format suitable for loading into the database."""
         # we will create a new LeaguePlayer object
         #  and populate its attributes with the transformed data
-        self.league_player.league_id = raw_data["leagueId"]
-        self.league_player.puuid = raw_data[0]["puuid"]
-        self.league_player.queue_type = raw_data[0]["queueType"]
-        self.league_player.tier = raw_data[0]["tier"]
-        self.league_player.rank = raw_data[0]["rank"]
-        return self.league_player
+
+        response_body = []
+
+        for data in raw_data:
+            league_player = LeaguePlayer()
+
+            league_player.queue_type = data["queueType"]
+            league_player.tier = data["tier"]
+            league_player.rank = data["rank"]
+            league_player.puuid = data["puuid"]
+
+            response_body.append(league_player)
+        
+        return response_body
