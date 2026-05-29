@@ -1,12 +1,14 @@
 """This class will represent the coordination of the data pulling process from the RiotGames API,
 and the transformation of that data into a final format suitable for loading into the database."""
+import os
 
 import requests
 from Transform.player_experience_transformer import PlayerExperienceTransformer
 from Transform.champion_mastery_transformer import ChampionMasteryTransformer
 from Transform.player_account_transformer import PlayerAccountTransformer
-from config.api_key_config import API_KEY
+from dotenv import load_dotenv
 
+load_dotenv()
 
 class ApiDataController:
     """This class will represent the coordination of the data pulling process from the RiotGames API,
@@ -16,8 +18,8 @@ class ApiDataController:
         self.player_experience_transformer = PlayerExperienceTransformer()
         self.champion_mastery_transformer = ChampionMasteryTransformer(self.player_experience_transformer.league_player)
         self.player_account_transformer = PlayerAccountTransformer(self.player_experience_transformer.league_player)
-        self.api_key = API_KEY
-        # need to figure out how to intitialize the transformers here
+        self.api_key = os.environ
+        # need to figure out how to initialize the transformers here
 
 # This class should be responsible for calling the HTTP methods
 # The data being pulled in from these different endpoints will need to be in sequence
@@ -32,7 +34,7 @@ class ApiDataController:
         # this method will retrieve the necessary key fields
         # these fields will be used to pull the rest of the data
         # This starts the build for the LeaguePlayer object
-        response = requests.get(f"https://na1.api.riotgames.com/lol/league/v4/entries/{queue}/{tier}/{division}?api_key={self.api_key}", timeout=10)
+        response = requests.get(f"https://na1.api.riotgames.com/lol/league-exp/v4/entries/{queue}/{tier}/{division}?api_key={self.api_key}", timeout=10)
         if response.status_code == 200:
             raw_data = response.json()
             league_player = self.player_experience_transformer.transform_input(raw_data)

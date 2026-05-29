@@ -4,7 +4,6 @@ __test__ = "test"
 
 from unittest import TestCase
 import unittest
-from Model.league_data import LeagueData
 from Transform.player_experience_transformer import PlayerExperienceTransformer
 
 class TestPlayerExperienceTransformer(TestCase):
@@ -19,15 +18,14 @@ class TestPlayerExperienceTransformer(TestCase):
         "rank": "I",
         "wins": 0
         }
-        self.player_data = LeagueData(self.raw_data)
 
     def test_transform(self):
         """This test will check if the transform_input method correctly transforms the raw data into the expected format."""
 
-        transformed_data = self.transformer.transform_input(self.player_data)
-        self.assertEqual(transformed_data.league_id, self.raw_data.get("leagueId"))
-        self.assertEqual(transformed_data.puuid, self.raw_data.get("puuid"))
-        self.assertEqual(transformed_data.queue_type, self.raw_data.get("queueType"))
+        transformed_data = self.transformer.transform_input(self.raw_data)
+        self.assertEqual(transformed_data.league_id, self.raw_data["leagueId"])
+        self.assertEqual(transformed_data.puuid, self.raw_data["puuid"])
+        self.assertEqual(transformed_data.queue_type, self.raw_data.get("queueType")) 
         self.assertEqual(transformed_data.tier, self.raw_data.get("tier"))
         self.assertEqual(transformed_data.rank, self.raw_data.get("rank"))
 
