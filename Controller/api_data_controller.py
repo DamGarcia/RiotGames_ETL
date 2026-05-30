@@ -1,12 +1,12 @@
 """This class will represent the coordination of the data pulling process from the RiotGames API,
 and the transformation of that data into a final format suitable for loading into the database."""
-import os
 
+import os
 import requests
+from dotenv import load_dotenv # this import allows the user to create an .env variable
 from Transform.player_experience_transformer import PlayerExperienceTransformer
 from Transform.champion_mastery_transformer import ChampionMasteryTransformer
 from Transform.player_account_transformer import PlayerAccountTransformer
-from dotenv import load_dotenv # this import allows the user to create an .env variable
 
 load_dotenv() # loads the .env variables -- auto enables os.getenv()
 
@@ -16,17 +16,11 @@ class ApiDataController:
 
     def __init__(self):
         self.player_experience_transformer = PlayerExperienceTransformer()
-        self.api_key = os.getenv("API_KEY") # retrieves the named Key 
-        self.headers = {"X-Riot-Token": self.api_key} # sets the named Key to the matching Header from the Riot API
-        # need to figure out how to initialize the transformers here
+        self.api_key = os.getenv("API_KEY") # retrieves the named Key
+        if self.api_key is None:
+            raise ValueError("Environment variable API_KEY is not set")
 
-# This class should be responsible for calling the HTTP methods
-# The data being pulled in from these different endpoints will need to be in sequence
-# 1. Pull in PlayerExperience data -- this is where we get to the leagueId and puuid
-# 2. Pull in PlayerAccount data -- this is where we get gameName and tagLine
-# 3. Pull in ChampionMastery data -- this is where we get the champ info for a player
-# 4. the data will be collected into a send method
-#  that gives DataMergeTransformer the data
+        self.headers = {"X-Riot-Token": self.api_key} # sets the named Key to the matching Header from the Riot API
 
     def pull_player_experience_data(self, queue, tier, division):
         """This method will pull in the player experience data from the RiotGames API."""
@@ -37,7 +31,8 @@ class ApiDataController:
         if response.status_code == 200:
             raw_data = response.json()
             league_player = self.player_experience_transformer.transform_input(raw_data)
-
+            for player in league_player:
+                print(player)
         else:
             print(f"Error pulling player experience data: {response.status_code}")
             return None
@@ -49,8 +44,6 @@ class ApiDataController:
         response = requests.get(f"https://na1.api.riotgames.com/lol/champion-mastery/v4/champion-masteries/by-puuid/{league_player.puuid}", headers=self.headers, timeout=10)
         if response.status_code == 200:
             raw_data = response.json()
-            # this is where we will transform the champion mastery data and add it to the league_player object
-            # we will need to create a new transformer for this
             champion_mastery_transformer = ChampionMasteryTransformer(league_player)
             league_player = champion_mastery_transformer.transform_input(raw_data)
         else:
@@ -71,5 +64,4 @@ class ApiDataController:
         else:
             print(f"Error pulling player account data: {response.status_code}")
             return None
-
         return league_player
