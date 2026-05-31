@@ -1,7 +1,7 @@
 """This is the abstract base class for the transformation layer of the league data"""
 
 from abc import ABC, abstractmethod
-from Model.league_player import LeaguePlayer
+from typing import Any
 
 # we import ABC because it stands for Abstract Base Class,
 #  which is a way to define a class that cannot be instantiated
@@ -13,7 +13,7 @@ class LeagueDataTransformer(ABC):
     for transformation of raw data from the RiotGames API"""
 
     @abstractmethod
-    def transform_input(self, raw_data) -> LeaguePlayer | list[LeaguePlayer]:
+    def transform_input(self, raw_data) -> Any:
         """This method will take the raw data from the RiotGames API
          and transform it into a final format suitable for loading into the database."""
         pass

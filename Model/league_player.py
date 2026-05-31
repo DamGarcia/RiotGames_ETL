@@ -27,5 +27,5 @@ class LeaguePlayer:
             f"Rank: {self.rank}",
             f"Game Name: {self.game_name}",
             f"Tag Line: {self.tag_line}",
-            f"Champion: {self.champions}"
+            f"Champions: \n{"\n".join(map(str,self.champions))}"
         ])
