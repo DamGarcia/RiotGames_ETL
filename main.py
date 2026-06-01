@@ -2,11 +2,7 @@
 # this is the main entry point for the ETL process
 # it will be responsible for orchestrating the entire process
 
-# from Model.league_player import LeaguePlayer
-# from Transform.player_queue_transformer import PlayerQueueTransformer
 from View.data_request_view import DataRequestView
-from Controller.api_data_controller import APIDataController
-# from Controller.json_data_controller import JSONDataController
 
 def main():
     """This is the main function of the ETL process."""
