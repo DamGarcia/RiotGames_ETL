@@ -24,10 +24,12 @@ class PlayerExperienceTransformer(LeagueDataTransformer):
         for player in players:
             league_player = LeaguePlayer()
 
+            league_player.puuid = player["puuid"]
             league_player.queue_type = player["queueType"]
             league_player.tier = player["tier"]
             league_player.rank = player["rank"]
-            league_player.puuid = player["puuid"]
+            league_player.wins = player["wins"]
+            league_player.losses = player["losses"]
 
             response_body.append(league_player)
         return response_body

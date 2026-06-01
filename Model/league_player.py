@@ -15,6 +15,8 @@ class LeaguePlayer:
         self.queue_type = None
         self.tier = None
         self.rank = None
+        self.wins = 0
+        self.losses = 0
         self.game_name = None
         self.tag_line = None
         self.champions = []
