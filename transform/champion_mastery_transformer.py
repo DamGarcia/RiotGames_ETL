@@ -2,9 +2,9 @@
 related to a player's champion mastery information
 and enriching an existing League Player object"""
 
-from Model.data_transformer import LeagueDataTransformer
-from Model.league_player import LeaguePlayer
-from Model.player_champion import PlayerChampion
+from model.data_transformer import LeagueDataTransformer
+from model.league_player import LeaguePlayer
+from model.player_champion import PlayerChampion
 CHAMP_LIST_LIMIT = 10
 
 class ChampionMasteryTransformer(LeagueDataTransformer):

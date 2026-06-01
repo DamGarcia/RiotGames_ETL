@@ -4,7 +4,7 @@ __test__ = "test"
 
 from unittest import TestCase
 import unittest
-from Transform.player_experience_transformer import PlayerExperienceTransformer
+from transform.player_experience_transformer import PlayerExperienceTransformer
 
 class TestPlayerExperienceTransformer(TestCase):
     """This class will test the functionality of the PlayerExperienceTransformer class"""

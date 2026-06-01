@@ -1,8 +1,8 @@
 """This class will represent the transformation of raw data from the RiotGames API 
 into a list of League Player objects"""
 
-from Model.league_player import LeaguePlayer
-from Model.data_transformer import LeagueDataTransformer
+from model.league_player import LeaguePlayer
+from model.data_transformer import LeagueDataTransformer
 PLAYER_RETURN_LIMIT = 10
 
 class PlayerExperienceTransformer(LeagueDataTransformer):

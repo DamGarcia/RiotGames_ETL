@@ -5,13 +5,13 @@ import os
 import requests
 from dotenv import load_dotenv # this import allows the user to create an .env variable
 
-from Model.league_player import LeaguePlayer
-from Transform.champion_information_transformer import ChampionInformationTransformer
-from Transform.player_experience_transformer import PlayerExperienceTransformer
-from Transform.champion_mastery_transformer import ChampionMasteryTransformer
-from Transform.player_account_transformer import PlayerAccountTransformer
-from Transform.player_queue_transformer import PlayerQueueTransformer
-from Controller.json_data_controller import JSONDataController
+from model.league_player import LeaguePlayer
+from transform.champion_information_transformer import ChampionInformationTransformer
+from transform.player_experience_transformer import PlayerExperienceTransformer
+from transform.champion_mastery_transformer import ChampionMasteryTransformer
+from transform.player_account_transformer import PlayerAccountTransformer
+from transform.player_queue_transformer import PlayerQueueTransformer
+from controller.json_data_controller import JSONDataController
 
 load_dotenv() # loads the .env variables -- auto enables os.getenv()
 

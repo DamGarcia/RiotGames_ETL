@@ -2,7 +2,7 @@
 # this is the main entry point for the ETL process
 # it will be responsible for orchestrating the entire process
 
-from View.data_request_view import DataRequestView
+from view.data_request_view import DataRequestView
 
 def main():
     """This is the main function of the ETL process."""
