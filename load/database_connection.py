@@ -4,7 +4,6 @@ import os
 import psycopg2
 from dotenv import load_dotenv
 
-
 class DatabaseConnection:
     """This class will generate the DB connection"""
     def __init__(self):
