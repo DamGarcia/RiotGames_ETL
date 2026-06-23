@@ -8,7 +8,7 @@ from typing import Any
 # we import abstractmethod because it is a decorator
 # that we can use to define abstract methods in our abstract base class
 
-class LeagueDataTransformer(ABC):
+class DataTransformer(ABC):
     """This class will represent the abstract base class
     for transformation of raw data from the RiotGames API"""
 
