@@ -1,10 +1,10 @@
 """This class will represent the transformation of queue data for a specific player
 from the RiotGames API"""
 
-from model.data_transformer import LeagueDataTransformer
+from model.data_transformer import DataTransformer
 from model.league_player import LeaguePlayer
 
-class PlayerQueueTransformer(LeagueDataTransformer):
+class PlayerQueueTransformer(DataTransformer):
     """This class will represent the transformation of queue data for a specific player"""
 
     def __init__(self, league_player):

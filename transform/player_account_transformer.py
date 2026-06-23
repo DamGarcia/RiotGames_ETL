@@ -1,10 +1,10 @@
 """This class will represent the transformation of raw data from the RiotGames API
 that is related to a player's account information into a predefined League Player object,"""
 
-from model.data_transformer import LeagueDataTransformer
+from model.data_transformer import DataTransformer
 from model.league_player import LeaguePlayer
 
-class PlayerAccountTransformer(LeagueDataTransformer):
+class PlayerAccountTransformer(DataTransformer):
     """This class will represent the transformation of raw data from the RiotGames API
     that is related to a player's account information into a predefined League Player object,
     which will be the final format for loading into the database."""

@@ -2,12 +2,12 @@
 related to a player's champion mastery information
 and enriching an existing League Player object"""
 
-from model.data_transformer import LeagueDataTransformer
+from model.data_transformer import DataTransformer
 from model.league_player import LeaguePlayer
 from model.player_champion import PlayerChampion
 CHAMP_LIST_LIMIT = 10
 
-class ChampionMasteryTransformer(LeagueDataTransformer):
+class ChampionMasteryTransformer(DataTransformer):
     """This class will represent the transformation of raw data from the RiotGames API
     related to a player's champion mastery information into a predefined League Player object"""
     # Follows an 'Enrichment Pattern' as it takes an existing object and adds to it
