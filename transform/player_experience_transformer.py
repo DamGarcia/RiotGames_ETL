@@ -1,35 +1,40 @@
 """This class will represent the transformation of raw data from the RiotGames API 
 into a list of League Player objects"""
 
+import logging
+from pydantic import ValidationError
+
 from model.league_player import LeaguePlayer
 from model.data_transformer import DataTransformer
+
 PLAYER_RETURN_LIMIT = 10
+logger = logging.getLogger(__name__)
 
 class PlayerExperienceTransformer(DataTransformer):
-    """This class will represent the transformation of raw data from the RiotGames API 
-    into a list of League Player objects"""
+    """This class will represent the transformation of raw data from the RiotGames API"""
     # follows a 'Factory Pattern' as it takes raw data and creates a new object
 
-    def __init__(self):
-        pass
-
-    def transform_input(self, raw_data) -> list[LeaguePlayer]:
-        """This method will take the raw data from the RiotGames API
-         and transform it into a final format suitable for loading into the database."""
-        # we will create a new LeaguePlayer object
-        #  and populate its attributes with the transformed data
+    def transform_input(self, raw_data: list, target_object: LeaguePlayer = None) -> list[LeaguePlayer]:
+        """Creates the initial list of League Player objects by transforming the raw API data into"""
 
         response_body = []
-        players = raw_data[:PLAYER_RETURN_LIMIT]
+        # slice up the returned champions to our limit
+        players = raw_data[:PLAYER_RETURN_LIMIT] if raw_data else []
         for player in players:
-            league_player = LeaguePlayer()
+            try:
+                # enable the dictionary model to statisfy Pydantic validation rules
+                player_dict = {
+                    "puuid": player.get("puuid"),
+                    "queue_type": player.get("queue_type"),
+                    "tier": player.get("tier"),
+                    "rank": player.get("rank"),
+                    "wins": player.get("wins"),
+                    "losses": player.get("losses")
+                }
+                league_player = LeaguePlayer(**player_dict) # assigns the variable with the dict model
+                response_body.append(league_player)
+            except ValidationError as e:
+                logger.error("Skipping player creation due to invalid date: %s", e)
+                continue
 
-            league_player.puuid = player["puuid"]
-            league_player.queue_type = player["queueType"]
-            league_player.tier = player["tier"]
-            league_player.rank = player["rank"]
-            league_player.wins = player["wins"]
-            league_player.losses = player["losses"]
-
-            response_body.append(league_player)
         return response_body

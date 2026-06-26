@@ -13,7 +13,8 @@ class DataTransformer(ABC):
     for transformation of raw data from the RiotGames API"""
 
     @abstractmethod
-    def transform_input(self, raw_data) -> Any:
+    # by type hinting in the parameters, we allow the child classes to be stateless ( raw_data: Any )
+    def transform_input(self, raw_data: Any, target_object: Any = None) -> Any:
         """This method will take the raw data from the RiotGames API
          and transform it into a final format suitable for loading into the database."""
         pass

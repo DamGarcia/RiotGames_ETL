@@ -1,7 +1,9 @@
-"""This class will allow the program to read from a given JSON file
-which contains more detailed Champion information
-and will enrich an existing LeaguePlayer object"""
+"""This class will handle reading JSON file data from the RiotGames API Data Dragon file"""
+
 import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 class JSONDataController:
     """This class will allow the program to read from a given JSON file"""
@@ -10,16 +12,26 @@ class JSONDataController:
         pass
 
     @staticmethod
-    def read_json_file():
-        """This method will read the JSON file and return Champion info"""
+    def read_json_file() -> dict[int, str] | None:
+        """This method will read the JSON file and builds key:name lookup dictionary"""
+        file_path = "./champions.json" # safer to set file as a variable for reusability
+
         try:
-            with open('./champions.json', 'r', encoding= 'utf-8') as json_file: # the 'r' opens a file safely
-                data = json.load(json_file) # the json.load function converts JSON data into a Python object (either dictionary or lists) -- Deserialization
-                data = {int(champs["key"]): champs["name"] for champs in data["data"].values()}
-                # data["data"].values() --> this is how we access the desired values
-                # within the JSON dictionary that nested in another dictionary
-            return data
-        except FileNotFoundError:
-            return "Error: File not found"
-        except json.decoder.JSONDecodeError:
-            return "Error: Invalid JSON file"
+            with open(file_path, 'r', encoding= 'utf-8') as json_file: # the 'r' opens a file safely
+                raw_data = json.load(json_file) # the json.load function converts JSON data into a Python object (either dictionary or lists) -- Deserialization
+
+                processed_data = {
+                    int(champs["key"]): champs["name"]
+                    for champs in raw_data["data"].values()
+                    # data["data"].values() --> this is how we access the nested dictionary values in the JSON
+                }
+
+                return processed_data
+        except FileNotFoundError as f:
+            logger.error("There was an error locating the JSON file at %s: %s", file_path, f)
+        except json.decoder.JSONDecodeError as j:
+            logger.error("There was an error parsing the JSON file: %s", j)
+        except (KeyError, TypeError) as e:
+            logger.error("The JSON schema has unexpected attributes or missing keys: %s", e, exc_info=True)
+
+        return None
