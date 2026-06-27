@@ -9,6 +9,7 @@ from model.data_transformer import DataTransformer
 
 PLAYER_RETURN_LIMIT = 10
 logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
 class PlayerExperienceTransformer(DataTransformer):
     """This class will represent the transformation of raw data from the RiotGames API"""
@@ -34,7 +35,7 @@ class PlayerExperienceTransformer(DataTransformer):
                 league_player = LeaguePlayer(**player_dict) # assigns the variable with the dict model
                 response_body.append(league_player)
             except ValidationError as e:
-                logger.error("Skipping player creation due to invalid date: %s", e)
+                logger.error("Skipping player creation due to invalid data: %s", e)
                 continue
 
         return response_body

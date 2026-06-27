@@ -1,16 +1,13 @@
 """This class will orchestrate user data requests and workflow sequences"""
 
-from typing import Iterator
 import logging
 from controller.api_data_controller import RiotApiConfig, APIDataController
 from controller import JSONDataController
 from model.league_player import LeaguePlayer
 
 logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
-class NullError(Exception):
-    """This class is a Null Error exception that will be used in the DataPullController class"""
-    pass
 
 class DataPullController:
     """This class will represent the User requesting data from the RiotGames API"""
@@ -28,7 +25,7 @@ class DataPullController:
         league_players = self.api_data_controller.pull_player_experience_data(queue, tier, division)
 
         if league_players is None:
-            print("Error pulling player data. Cannot proceed with data requested")
+            logger.error("Error pulling player data from %s %s %s", queue, tier, division)
             return None
 
         response_body = []
@@ -48,7 +45,7 @@ class DataPullController:
         game_name = input("Provide Game Name: ").strip()
 
         if not tag_line or not game_name:
-            print("Invalid input. Please provide user tagline and game name")
+            logger.warning("Invalid input. Please provide user tagline and game name")
             return None
 
         search_data = {"gameName": game_name, "tagLine": tag_line}
@@ -65,35 +62,3 @@ class DataPullController:
                 return player
 
         return None
-
-    @staticmethod
-    def helper_method(response_body: list[LeaguePlayer]) -> Iterator[LeaguePlayer]: # Iterator[dict] is the return type when using 'yield'
-        # - can still benefit from explicit type hinting
-        """This function will parse a list of LeaguePlayer objects and pass them individually to the database"""
-
-        if not isinstance(response_body, list):
-            raise TypeError("Response is not a list")
-
-        for player in response_body:
-            try:
-                # _ = player.puuid == the method is a schema checkpoint and if it doesn't exist, fires AttributeError
-                # verifying properties using Object attribute dot-notation | safely checks whether a property exists
-                _ = player.puuid
-                _ = player.queue_type
-                _ = player.tier
-                _ = player.game_name
-                _ = player.tag_line
-
-                if hasattr(player, 'champions') and player.champions:
-                    for champ in player.champions:
-                        _ = champ.get("champion_id")
-                        _ = champ.get("champion_name")
-                        _ = champ.get("champion_points")
-                        _ = champ.get("champion_level")
-                else:
-                    raise NullError(f"There are no champions found for player: {player.game_name}")
-
-                yield player
-                # 'yield' is automatically considered a 'generator' --> the return type affirms the function produces one dict at a time
-            except (AttributeError, KeyError, NullError) as e:
-                print(f"Validation failed for player record: {e}")

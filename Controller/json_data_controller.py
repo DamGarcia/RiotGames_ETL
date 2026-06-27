@@ -4,6 +4,7 @@ import json
 import logging
 
 logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
 class JSONDataController:
     """This class will allow the program to read from a given JSON file"""
@@ -26,7 +27,7 @@ class JSONDataController:
                     # data["data"].values() --> this is how we access the nested dictionary values in the JSON
                 }
 
-                return processed_data
+                return processed_data # the result gives access to the desired champion data dictionary directly
         except FileNotFoundError as f:
             logger.error("There was an error locating the JSON file at %s: %s", file_path, f)
         except json.decoder.JSONDecodeError as j:

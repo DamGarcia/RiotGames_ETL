@@ -6,6 +6,7 @@ from model.data_transformer import DataTransformer
 from model.league_player import LeaguePlayer
 
 logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
 class PlayerQueueTransformer(DataTransformer):
     """This class will represent the enrichment an existing League Player object"""

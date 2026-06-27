@@ -8,6 +8,7 @@ from model.league_player import LeaguePlayer
 from model.player_champion import PlayerChampion
 
 logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 CHAMP_LIST_LIMIT = 10
 
 class ChampionMasteryTransformer(DataTransformer):

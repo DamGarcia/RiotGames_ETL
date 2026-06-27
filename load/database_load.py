@@ -7,37 +7,32 @@ class DatabaseLoad:
     def __init__(self, connection: DatabaseConnection):
         self.connection = connection
 
-    def load_league_player(self, player: dict) -> None:
+    def load_league_players(self, player: dict) -> None:
         """This function will load the league player data to the DB"""
         with self.connection as cursor:
-
             # insert player data, retrieve generated player_id
+            # had to rename 'rank' in DB to 'division' because rank is a reserved word in Postgres
             cursor.execute("""
             INSERT INTO riotgames.data_product.league_player
-                (puuid, queue_type, tier, rank, game_name, tag_line)
+                (puuid, queue_type, tier, division, game_name, tag_line)
             VALUES 
-                (%(puuid)s, %(queue_type)s, %(tier)s, %(rank)s, %(game_name)s, %(tag_line)s) 
+                (%(puuid)s, %(queue_type)s, %(tier)s, %(division)s, %(game_name)s, %(tag_line)s) 
             ON CONFLICT (puuid) DO UPDATE SET
                 tier = EXCLUDED.tier,
-                rank = EXCLUDED.rank,
+                division = EXCLUDED.division,
                 game_name = EXCLUDED.game_name,
                 tag_line = EXCLUDED.tag_line
             RETURNING player_id
             """, player)
-        # if puuid exists, the result will simply update
-        # EXCLUDED = the row that failed to insert and will instead be updated
-        # RETURNING player_id --- hands back the SERIAL value Postgres generated -
-            # - we need this to link champions to the correct player
             result = cursor.fetchone()
-            if result is None:
-                raise ValueError(f"No player with puuid {player['puuid']}")
-            player_id = result[0] # extract the int from the returned tuple
+            # if puuid exists, the result will simply update
+            # EXCLUDED = the row that failed to insert and will instead be updated
+            # RETURNING player_id --- hands back the SERIAL value Postgres generated -
+            # - we need this to link champions to the correct player
+            if not result:
+                raise ValueError(f"Failed to upset player with puuid {player['puuid']}")
 
-            # attach player_id to each champion, batch insert
-            # champions = [                           # creates a large performance cost with processing large datasets
-            #     {**champ, "player_id": player_id}   # unpacks champion dict, injects player_id
-            #     for champ in player["champions"]    # this unpacking creates a lot of short-lived object memory
-            # ]                                       # because it creates copies of the data
+            player_id = result[0] # extract the int from the returned tuple
 
             champions = player['champions'] # because the player object has a structured champion dict
             for champ in champions:         # a simple for loop works best for injecting the player_id

@@ -6,6 +6,7 @@ from model.data_transformer import DataTransformer
 from model.league_player import LeaguePlayer
 
 logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
 class PlayerAccountTransformer(DataTransformer):
     """This class will represent the transformation of raw data from the RiotGames API
@@ -20,9 +21,8 @@ class PlayerAccountTransformer(DataTransformer):
             logger.warning("PlayerAccountTransformer returned an empty target_object")
 
             if raw_data:
-
-                target_object.game_name = raw_data.get("gameName")
-                target_object.tag_line = raw_data.get("tagLine")
+                target_object.game_name = raw_data[0]["gameName"]
+                target_object.tag_line = raw_data[0]["tagLine"]
             else:
                 logger.info("No Player Account data available for player: %s", getattr(target_object, "puuid" ,"Unknown"))
 
