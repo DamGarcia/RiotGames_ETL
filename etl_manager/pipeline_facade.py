@@ -7,6 +7,9 @@ from controller.data_pull_controller import DataPullController
 from load.database_connection import DatabaseConnection
 from load.database_load import DatabaseLoad
 from model.league_player import LeaguePlayer
+import logging
+logging.basicConfig(level=logging.DEBUG)
+logger = logging.getLogger(__name__)
 
 
 class NullError(Exception):
@@ -27,14 +30,16 @@ class PipelineFacade:
         # Need to sequence the order of API calls <-- already managed in DataPullController
         # After all data is returned, the connection needs to be initiated
         # then the loading queries will need to be run
-
+        logger.info(f"Starting Pipeline...")
         league_players = self.data_controller.pull_all_data(queue, tier, division) # assuming a LeaguePlayer object was returned
+
         if league_players:
             players = PipelineFacade.helper_method(league_players)
             with self.connection: # automatically calls __enter__ and __exit__
                 for player in players:
-                    player_dump = players.model_dump()
+                    player_dump = player.model_dump()
                     self.data_loader.load_league_players(player_dump)
+        logger.info(f"Finished Pipeline...")
 
 
     @staticmethod # belongs to the CLASS itself, not to an INDIVIDUAL INSTANCE -- don't need to call with self
@@ -52,15 +57,18 @@ class PipelineFacade:
                 _ = player.puuid
                 _ = player.queue_type
                 _ = player.tier
+                _ = player.division
+                _ = player.wins
+                _ = player.losses
                 _ = player.game_name
                 _ = player.tag_line
 
                 if hasattr(player, 'champions') and player.champions:
                     for champ in player.champions:
-                        _ = champ.get("champion_id")
-                        _ = champ.get("champion_name")
-                        _ = champ.get("champion_points")
-                        _ = champ.get("champion_level")
+                        _ = champ.champion_id
+                        _ = champ.champion_name
+                        _ = champ.champion_points
+                        _ = champ.champion_level
                 else:
                     raise NullError(f"There are no champions found for player: {player.game_name}")
 

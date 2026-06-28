@@ -22,10 +22,12 @@ class DataPullController:
         # 2. Pull in PlayerAccount data -- this is where we get gameName and tagLine
         # 3. Pull in ChampionMastery data -- this is where we get the champ info for a player
         # 4. the data will be collected into a send method
+        logger.info("Pulling Data for %s and %s and %s", queue, tier, division)
+
         league_players = self.api_data_controller.pull_player_experience_data(queue, tier, division)
 
         if league_players is None:
-            logger.error("Error pulling player data from %s %s %s", queue, tier, division)
+            logger.error("Error pulling player data from %s, %s %s", queue, tier, division)
             return None
 
         response_body = []
@@ -33,12 +35,14 @@ class DataPullController:
             player_account = self.api_data_controller.pull_player_account_data(player)
 
             if player_account is not None:
-                enriched_player = self.api_data_controller.pull_champion_data(player)
+                enriched_player = self.api_data_controller.pull_champion_data(player_account)
                 if enriched_player is not None:
                     response_body.append(enriched_player)
 
+        logger.info("Player data pulled successfully")
         return response_body
 
+    # method used for testing
     def pull_individual_data(self) -> LeaguePlayer | None:
         """This method will be used to request a known player's account and enriches it"""
         tag_line = input("Provide User tagLine: ").strip()

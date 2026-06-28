@@ -14,16 +14,17 @@ class PlayerAccountTransformer(DataTransformer):
     which will be the final format for loading into the database."""
     # Follows an 'Enrichment Pattern' as it takes an existing object and adds to it
 
-    def transform_input(self, raw_data: list, target_object: LeaguePlayer = None) -> LeaguePlayer | None:
+    def transform_input(self, raw_data: dict, target_object: LeaguePlayer = None) -> LeaguePlayer | None:
         """This method will take the raw data from the RiotGames API
          and transform it into a final format suitable for loading into the database."""
         if not target_object:
             logger.warning("PlayerAccountTransformer returned an empty target_object")
 
-            if raw_data:
-                target_object.game_name = raw_data[0]["gameName"]
-                target_object.tag_line = raw_data[0]["tagLine"]
-            else:
-                logger.info("No Player Account data available for player: %s", getattr(target_object, "puuid" ,"Unknown"))
+        if raw_data:
+            target_object.game_name = raw_data["gameName"]
+            target_object.tag_line = raw_data["tagLine"]
+        else:
+            logger.info("No Player Account data available for player: %s", getattr(target_object, "puuid" ,"Unknown"))
 
+        logger.info("Player Account Data Transformed")
         return target_object

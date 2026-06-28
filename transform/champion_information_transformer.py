@@ -23,6 +23,7 @@ class ChampionInformationTransformer(DataTransformer):
                 current_id = int(player_champion.champion_id)
                 player_champion.champion_name = raw_data.get(current_id, "Unknown Champion")
 
+        logger.info("Player Champion Information Transformed Successfully")
         return target_object
 
         # # Champion ID is within the riot JSON structure's 'data' level

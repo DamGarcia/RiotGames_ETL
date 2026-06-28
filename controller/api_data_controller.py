@@ -71,7 +71,7 @@ class APIDataController:
         url = f"https://americas.api.riotgames.com/riot/account/v1/accounts/by-puuid/{league_player.puuid}"
 
         raw_data = self._make_request(url)
-        if isinstance(raw_data, list):
+        if isinstance(raw_data, dict):
             return self.transformers.player_account_transformer.transform_input(raw_data, target_object=league_player)
         return None
 
@@ -82,11 +82,13 @@ class APIDataController:
         # this method will use the puuid and leagueId to pull in the champion mastery data
 
         raw_data = self._make_request(url, params=params)
+
         if isinstance(raw_data, list):
             self.transformers.champion_mastery_transformer.transform_input(raw_data, target_object=league_player)
             champion_lookup_dict = self.json_data_controller.read_json_file()
 
             if champion_lookup_dict is not None:
+                logger.info("Starting Champion Information Transformation")
                 self.transformers.champion_information_transformer.transform_input(
                     champion_lookup_dict, target_object=league_player
                     )
@@ -102,6 +104,7 @@ class APIDataController:
         if isinstance(raw_data, list):
             return self.transformers.player_queue_transformer.transform_input(raw_data, target_object=league_player)
         return None
+
     # method used for testing
     def pull_player_account_data_by_riot_id(self, search_data: dict) -> dict | None:
         """Utilizing the player's Riot ID to pull in the player account data from the RiotGames API."""

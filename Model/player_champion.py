@@ -8,6 +8,6 @@ class PlayerChampion(BaseModel):
     """This class will represent the transformed LeaguePlayer data related to a player's champion mastery information"""
 
     champion_id: int
-    champion_name: str
+    champion_name: str | None = None
     champion_points: int
     champion_level: int

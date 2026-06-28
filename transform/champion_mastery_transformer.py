@@ -3,6 +3,8 @@ related to a player's champion mastery information
 and enriching an existing League Player object"""
 
 import logging
+
+from pydantic import ValidationError
 from model.data_transformer import DataTransformer
 from model.league_player import LeaguePlayer
 from model.player_champion import PlayerChampion
@@ -24,6 +26,16 @@ class ChampionMasteryTransformer(DataTransformer):
         if raw_data:
             champ_list = raw_data[:CHAMP_LIST_LIMIT]
             for champ in champ_list:
-                player_champion = PlayerChampion(**champ) # unpacking each 'champ' to instantiate and validate it with its object dictionary
-                target_object.champions.append(player_champion)
+                try:
+                    champ_dict = {
+                        "champion_id": champ["championId"],
+                        "champion_points": champ["championPoints"],
+                        "champion_level": champ["championLevel"],
+                    }
+                    player_champion = PlayerChampion(**champ_dict) # unpacking each 'champ' to instantiate and validate it with its object dictionary
+                    target_object.champions.append(player_champion)
+                except ValidationError as e:
+                    logger.error("Skipping champion list creation due to invalid data: %s", e)
+
+        logger.info("Player Champion Mastery Transformed Successfully")
         return target_object

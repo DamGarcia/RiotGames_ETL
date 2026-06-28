@@ -1,10 +1,13 @@
 """This class will handle reading JSON file data from the RiotGames API Data Dragon file"""
 
+import os
 import json
 import logging
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(str(__file__)))) # this sets the base directory
+# to main project where the JSON is found -- type hinting as str to be explicit what data type __file__ is
 
 class JSONDataController:
     """This class will allow the program to read from a given JSON file"""
@@ -15,7 +18,7 @@ class JSONDataController:
     @staticmethod
     def read_json_file() -> dict[int, str] | None:
         """This method will read the JSON file and builds key:name lookup dictionary"""
-        file_path = "./champions.json" # safer to set file as a variable for reusability
+        file_path = os.path.join(BASE_DIR, "champions.json") # safer to set file as a variable for reusability
 
         try:
             with open(file_path, 'r', encoding= 'utf-8') as json_file: # the 'r' opens a file safely

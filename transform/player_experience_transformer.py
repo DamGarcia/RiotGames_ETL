@@ -26,9 +26,9 @@ class PlayerExperienceTransformer(DataTransformer):
                 # enable the dictionary model to statisfy Pydantic validation rules
                 player_dict = {
                     "puuid": player.get("puuid"),
-                    "queue_type": player.get("queue_type"),
+                    "queue_type": player.get("queueType"),
                     "tier": player.get("tier"),
-                    "rank": player.get("rank"),
+                    "division": player.get("rank"),
                     "wins": player.get("wins"),
                     "losses": player.get("losses")
                 }
@@ -36,6 +36,6 @@ class PlayerExperienceTransformer(DataTransformer):
                 response_body.append(league_player)
             except ValidationError as e:
                 logger.error("Skipping player creation due to invalid data: %s", e)
-                continue
 
+        logger.info("Created %s League Player objects", len(response_body))
         return response_body
